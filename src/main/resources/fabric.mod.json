@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "klinboost",
+  "version": "${version}",
+  "name": "Klin Boost",
+  "description": "More FPS in crowds, on busy spawns and around farms. Client-side; the few patches that change what you see a little have switches in the settings.",
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    "klinboost.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}"
+  },
+  "entrypoints": {
+    "modmenu": [
+      "klinboost.gui.ModMenu"
+    ],
+    "client": [
+      "klinboost.NvidiaTerrain"
+    ]
+  }
+}

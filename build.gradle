@@ -1,0 +1,89 @@
+// Klin Boost: client-side FPS patches for crowds of players (Fabric). Each patch is our own code.
+// Stonecutter runs this script once per Minecraft version (versions/<version>/gradle.properties).
+// 1.21.11 has obfuscated names, so Loom remaps to Mojang names; 26.x has none.
+def obfuscated = stonecutter.current.parsed.matches('<26')
+apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+def mc = project.minecraft_version
+def javaVersion = project.java_version as int
+
+version = "${project.mod_version}+${mc}"
+group = 'klinboost'
+base { archivesName = 'klin-boost' }
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://api.modrinth.com/maven' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    if (obfuscated) {
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+        // the item mesh patch calls Sodium's vertex API; it loads only when Sodium is there
+        modCompileOnly project.sodium
+        // the settings button in Mod Menu; Klin Boost runs without Mod Menu too
+        modCompileOnly project.modmenu
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    } else {
+        implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+        compileOnly project.sodium
+        compileOnly project.modmenu
+        implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(javaVersion)
+    targetCompatibility = JavaVersion.toVersion(javaVersion)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = javaVersion
+    it.options.encoding = 'UTF-8'
+}
+
+// The item patches use classes that only exist before 26 (BakedQuad, BlockModelWrapper); 26.x builds do not have them.
+if (obfuscated) {
+    sourceSets.main.java.srcDir rootProject.file('src/mc21/java')
+}
+
+processResources {
+    def props = [version: project.version, minecraft: project.minecraft_dependency, java: javaVersion]
+    inputs.properties props
+    filesMatching(['fabric.mod.json', 'klinboost.mixins.json']) { expand props }
+
+    // klinboost.mixins.json lists every mixin of every version; keep only those that exist in this build.
+    def classes = tasks.named('compileJava').flatMap { it.destinationDirectory }
+    dependsOn 'compileJava'
+    doLast {
+        def file = new File(destinationDir, 'klinboost.mixins.json')
+        def json = new groovy.json.JsonSlurper().parse(file)
+        json.client = json.client.findAll { new File(classes.get().asFile, "klinboost/mixin/${it.replace('.', '/')}.class").exists() }
+        file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
+    }
+}
+
+// From 26.3 the armour glint is part of the base armour pass, so there is no separate glint call to skip.
+if (stonecutter.current.parsed.matches('>=26.3')) {
+    sourceSets.main.java.exclude '**/EquipmentLayerRendererMixin.java'
+}
+
+// Client game test (src/gametest): starts the game, joins a world and shoots screenshots. ./gradlew <version>:runClientGameTest
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'klinboost_test'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
+// Extra mods for the test game, e.g. Polydium + OneConfig stub: ./gradlew <version>:runClientGameTest -Pextra=<folder with jars>
+if (project.hasProperty('extra')) {
+    loom.runs.configureEach {
+        vmArg "-Dfabric.addMods=${project.property('extra')}"
+    }
+}

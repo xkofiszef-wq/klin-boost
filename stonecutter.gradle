@@ -1,0 +1,8 @@
+plugins {
+    id 'dev.kikugie.stonecutter'
+    // 1.21.11 uses the remapping variant (fabric-loom-remap), 26.x the plain one.
+    id 'net.fabricmc.fabric-loom' version '1.20.2' apply false
+}
+
+// The version the code in src/ is shown in. Switch: ./gradlew "stonecutterSwitchTo26.2"
+stonecutter.active '1.21.11'

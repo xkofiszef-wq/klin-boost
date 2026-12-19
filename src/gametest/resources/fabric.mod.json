@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "klinboost_test",
+  "version": "1.0.0",
+  "name": "Klin Boost tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "klinboost.test.KlinBoostClientTest"
+    ]
+  },
+  "depends": {
+    "klinboost": "*"
+  }
+}
