@@ -34,6 +34,8 @@
     "sodium.QuadParticleGroupMixin",
     "sodium.VertexSerializerRegistryMixin",
     "polydium.GlslCompilerMixin",
+    "polydium.SpirvCacheSaltMixin",
+    "VulkanShaderOptMixin",
     "DisconnectLogMixin"
   ],
   "injectors": { "defaultRequire": 1 }

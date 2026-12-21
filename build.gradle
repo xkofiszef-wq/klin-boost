@@ -87,3 +87,10 @@ if (project.hasProperty('extra')) {
         vmArg "-Dfabric.addMods=${project.property('extra')}"
     }
 }
+
+// Extra JVM arguments for the test game, space separated: -Pvm="-Dklinui=1 -Dklinui.label=gl"
+if (project.hasProperty('vm')) {
+    loom.runs.configureEach {
+        project.property('vm').split(' ').each { vmArg it }
+    }
+}

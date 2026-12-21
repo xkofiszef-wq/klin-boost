@@ -6,7 +6,8 @@
   "environment": "client",
   "entrypoints": {
     "fabric-client-gametest": [
-      "klinboost.test.KlinBoostClientTest"
+      "klinboost.test.KlinBoostClientTest",
+      "klinboost.test.UiBench"
     ]
   },
   "depends": {
