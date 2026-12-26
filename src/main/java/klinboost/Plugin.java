@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
- * Turns patches on and off. Sodium patches load only with Sodium. -Dklinboost.off=items,poses,stack,serializer,mesh,particles,glint,itemlod,effects,distances,smooth,shaderopt
+ * Turns patches on and off. Sodium patches load only with Sodium. -Dklinboost.off=items,poses,stack,serializer,mesh,particles,glint,itemlod,effects,distances,smooth,shaderopt,fullscreen
  * switches single patches off (for measuring each one, or as a way out if one clashes with another mod).
  */
 public final class Plugin implements IMixinConfigPlugin {
@@ -35,6 +35,7 @@ public final class Plugin implements IMixinConfigPlugin {
 			case "FramerateLimitTrackerMixin", "RenderSystemMixin" -> "smooth";
 			case "NameTagDistanceMixin", "SignTextDistanceMixin" -> "distances";
 			case "VulkanShaderOptMixin", "SpirvCacheSaltMixin" -> "shaderopt";
+			case "BorderlessFullscreenMixin" -> "fullscreen";
 			default -> "";
 		};
 		if (OFF.contains(patch) || OFF.contains("all")) {

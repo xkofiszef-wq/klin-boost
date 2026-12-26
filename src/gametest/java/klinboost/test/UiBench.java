@@ -1,6 +1,6 @@
 package klinboost.test;
 
-//? if >=26.2 {
+//? if >=26.2 && <26.4 {
 /*import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

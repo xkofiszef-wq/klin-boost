@@ -14,7 +14,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 public class KlinBoostClientTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (System.getProperty("klinui") != null) {
+		if (System.getProperty("klinui") != null || System.getProperty("klinshots") != null) {
 			return;
 		}
 		context.runOnClient(client -> client.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).set(0.0));

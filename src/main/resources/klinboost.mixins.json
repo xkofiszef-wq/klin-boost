@@ -6,6 +6,7 @@
   "plugin": "klinboost.Plugin",
   "client": [
     "BlockModelWrapperMixin",
+    "BorderlessFullscreenMixin",
     "EquipmentLayerRendererMixin",
     "FramerateLimitTrackerMixin",
     "GameRendererMixin",

@@ -43,6 +43,8 @@ public final class Config {
 	public static int farBlockEntities = 0;
 	/** New particles dropped while this many exist; 0 = vanilla. */
 	public static int particleCap = 0;
+	/** Fullscreen as a borderless window one pixel wider than the monitor, so desktop capture (Discord, OBS) keeps getting frames. Minecraft before 26.3 only. */
+	public static boolean borderlessFullscreen = false;
 
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("klinboost.properties");
 
@@ -68,6 +70,7 @@ public final class Config {
 			hideSmall = Boolean.parseBoolean(p.getProperty("hide_small", "false"));
 			farBlockEntities = number(p, "far_block_entities", 0);
 			particleCap = number(p, "particle_cap", 0);
+			borderlessFullscreen = Boolean.parseBoolean(p.getProperty("borderless_fullscreen", "false"));
 		}
 		save(); // writes the file with every key on first start and after an update adds keys
 	}
@@ -91,6 +94,7 @@ public final class Config {
 		hideSmall = false;
 		farBlockEntities = 0;
 		particleCap = 0;
+		borderlessFullscreen = false;
 	}
 
 	public static void save() {
@@ -109,6 +113,7 @@ public final class Config {
 		p.setProperty("hide_small", Boolean.toString(hideSmall));
 		p.setProperty("far_block_entities", Integer.toString(farBlockEntities));
 		p.setProperty("particle_cap", Integer.toString(particleCap));
+		p.setProperty("borderless_fullscreen", Boolean.toString(borderlessFullscreen));
 		try (Writer w = Files.newBufferedWriter(FILE)) {
 			p.store(w, "Klin Boost. glint_distance, item_cap and sign_text_distance: 0 = off (vanilla)");
 		} catch (IOException e) {
